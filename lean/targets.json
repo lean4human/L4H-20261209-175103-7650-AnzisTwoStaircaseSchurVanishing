@@ -9,5 +9,38 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175103-7650-AnzisTwoStaircaseSchurVanishing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be any finite field of cardinality $q$ and let $n\\ge 2$ be an integer. For the 2-staircase partition $\\lambda=(2n,2n-2,\\ldots,4,2)$, prove that under a uniformly random specialization of the complete homogeneous generators to $F$,\n\n$$\n\\Pr(s_\\lambda\\mapsto 0)=\\frac{q^2+q-1}{q^3}.\n$$\n\nEquivalently, prove the following count for the determinant and sample defined below.\n\n$$\n\\#\\{a\\in F^{3n-1}\\mid J_n(a)=0\\}=q^{3n-4}(q^2+q-1).\n$$",
+          "title": "Anzis et al. Conjecture 10.1 on Schur vanishing for 2-staircases with at least two parts",
+          "value": "The conjecture asks whether the exact probability of a zero Schur specialization stays fixed as the 2-staircase grows, even though entries of the associated Jacobi–Trudi matrices can share the same random coordinate."
+        },
+        "zh": {
+          "statement": "设 $F$ 为任意基数为 $q$ 的有限域，$n\\ge 2$ 为整数，取二阶梯分拆 $\\lambda=(2n,2n-2,\\ldots,4,2)$。将完全齐次对称函数生成元独立均匀地特化到 $F$，证明\n\n$$\n\\Pr(s_\\lambda\\mapsto 0)=\\frac{q^2+q-1}{q^3}.\n$$\n\n等价地，对下述样本和行列式证明精确计数式\n\n$$\n\\#\\{a\\in F^{3n-1}\\mid J_n(a)=0\\}=q^{3n-4}(q^2+q-1).\n$$",
+          "title": "Anzis 等人的猜想 10.1（至少两个部件的二阶梯分拆）：Schur 函数的零值概率",
+          "value": "该猜想询问，随着二阶梯分拆的部件数增加，即使 Jacobi–Trudi 矩阵的不同位置可能共用一个随机坐标，Schur 函数特化为零的精确概率是否仍保持不变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ben Anzis",
+          "Shuli Chen",
+          "Yibo Gao",
+          "Jesse Kim",
+          "Zhaoqi Li",
+          "Rebecca Patrias"
+        ],
+        "locator": "§10.2, Conjecture 10.1, printed and PDF p. 38. The target covers the displayed 2-staircases with at least two parts.",
+        "path": "README.md",
+        "prior_credit": "The authors pose Conjecture 10.1 on the basis of numerical data for n up to 7. Their Proposition 5.9 proves the formula for n = 2 and n = 3. Proposition 3.1 gives a different value for the one-part extension n = 1.",
+        "revision": "ec4504f636f3335b9a1f597b67c46f143cd386a0",
+        "sha256": "b7c436940b58662c5995fd931b96677b7a3aaa88ab72c72a243651af0198b39c"
+      },
+      "state": "preparing",
+      "target_digest": "c171c59e3dc726f780f27b5f49f0d1911e9a41bf2979a80d4753e6a2702f2503"
+    }
+  }
 }
