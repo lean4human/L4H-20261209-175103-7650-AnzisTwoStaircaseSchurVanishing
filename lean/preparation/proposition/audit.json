@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=2 the shape is (4,2). If the pattern were extended to n=1, the shape (2) would have the different probability 1/q by Proposition 3.1.",
+      "clause": "field-and-shape",
+      "conclusion": "The binder gives the determinant count for the defined shape for every admitted n and every such F, with q given by Fintype.card F.",
+      "definitions": "The i-th part for 1 ≤ i ≤ n is 2n+2−2i. The Lean determinant encodes the shape through its n rows and that part sequence.",
+      "dependencies": "The field and finite enumeration supply the cardinality and determinant arithmetic. The definition of a partition and the shown shape come from §2 and §10.2.",
+      "hypotheses": "The manuscript says any finite field, with q its cardinality. The size restriction explicitly takes the displayed 4 and 2 as two terminal parts.",
+      "nonvacuity": "For example, the two-element field and n=2 instantiate the quantifiers. The natural size bound is equivalent to the manuscript integer range.",
+      "quantifiers": "The binder ranges over every type F with Field and Fintype instances and every natural size n satisfying 2 ≤ n.",
+      "scope_and_credit": "Conjecture 10.1 is attributed to the six authors of arXiv:1611.00216v1. Its displayed terminal parts motivate the explicit at-least-two-part scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "By the index extrema 3−n and 3n−1, the default value above the sample range is never used in an admitted determinant.",
+      "clause": "shared-specialization",
+      "conclusion": "Every matrix entry receives the appropriate field constant or shared sampled coordinate used by the specialized Schur determinant.",
+      "definitions": "The coefficient at positive k is read at Fin index k−1. The branch at k=0 returns 1 and the branch at k<0 returns 0.",
+      "dependencies": "Theorem 2.2 and the paragraph following it give the constants and finite uniform specialization of the complete homogeneous generators.",
+      "hypotheses": "Counting all functions Fin (3*n−1) → F weights each assignment equally. Uniformity on the product gives independence of distinct indices.",
+      "nonvacuity": "There are exactly q^(3n−1) tuples, including freedom at any unused indices. Each used-coordinate assignment has the same number of extensions.",
+      "quantifiers": "A sample assigns one F value to every positive index through 3n−1, with the same function used for all matrix positions.",
+      "scope_and_credit": "Shared specialization is part of the original probability model of Anzis and coauthors for all the compared Schur shapes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest label is 3−n at (n,1), and the largest is 3n−1 at (1,n). At n=3 the smallest is zero and returns the unit.",
+      "clause": "jacobi-trudi",
+      "conclusion": "Matrix.of builds precisely the specialized Jacobi–Trudi matrix and Matrix.det yields Jₙ(a) in the same field as the sampled coefficients.",
+      "definitions": "With one-based i and j the entry index is λᵢ−i+j = 2n+2−3i+j. Substituting i=i₀+1 and j=j₀+1 gives 2n−3i₀+j₀.",
+      "dependencies": "Theorem 2.2 supplies the determinant identity, and the displayed partition in §10.2 supplies the row-part formula.",
+      "hypotheses": "The determinant uses the n-part 2-staircase and one common integer-indexed coefficient function. Signed arithmetic retains negative labels.",
+      "nonvacuity": "Every admitted n defines a square matrix of positive size, and the coefficient function gives a value at every integer index.",
+      "quantifiers": "The English and Chinese matrices have row and column indices from 1 through n. In Lean each axis is Fin n and starts at zero.",
+      "scope_and_credit": "The paper’s Schur function and the Lean determinant have the same specialized value for the displayed shapes and field choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition 5.9 yields this formula for n=2 and n=3. At n≥4 its requirement on the gaps between consecutive parts fails.",
+      "clause": "vanishing-count",
+      "conclusion": "Multiplication by q^(3n−1) gives q^(3n−4)(q²+q−1), preserving the asserted equality and exactly the event sλ maps to zero.",
+      "definitions": "The field cardinality q is a natural number. Dividing the subtype count by q^(3n−1) gives the event probability as a real or rational ratio.",
+      "dependencies": "Theorem 2.2 identifies the event and the paper’s uniform model provides the denominator. Conjecture 10.1 provides the rational expression.",
+      "hypotheses": "Because n ≥ 2 and q ≥ 2, both natural subtractions on the right are ordinary nonnegative differences and q³ is a positive denominator.",
+      "nonvacuity": "The sample has positive cardinality since q is at least two. The probability and counting equalities are equivalent by multiplication and division.",
+      "quantifiers": "For each admitted field and n, the counted subtype contains every tuple whose specialized determinant equals the field zero.",
+      "scope_and_credit": "The authors report numerical data up to n=7 and prove the two small cases through Proposition 5.9. The frozen equality covers all admitted sizes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "581c533839c6fb2f1f1b6ee3a5bb0aa9fb44810c0d9ca73c46a86a35328072b0",
+  "repository": "lean4human/L4H-20261209-175103-7650-AnzisTwoStaircaseSchurVanishing",
+  "reviewer_operation": "site-review-tULt-P2YxBkEDwGlhp_uABOFaIcmhO4-R_d4rhc2-B4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four obligations in the frozen manuscript cover the finite field and displayed size range, the shared homogeneous coefficient sample, the indexed Jacobi–Trudi determinant, and the exact probability expressed as a count. The terminal parts 4 and 2 justify the explicit scope choice n ≥ 2, and Proposition 3.1 distinguishes the one-part extension. The natural-number equality has the full arbitrary-field quantifier and every size in that range.",
+  "source_digest": "b7c436940b58662c5995fd931b96677b7a3aaa88ab72c72a243651af0198b39c",
+  "target_id": "proposition"
+}

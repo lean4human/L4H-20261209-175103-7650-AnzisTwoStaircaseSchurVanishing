@@ -1,0 +1,98 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be any finite field of cardinality $q$ and let $n\\ge 2$ be an integer. For the 2-staircase partition $\\lambda=(2n,2n-2,\\ldots,4,2)$, prove that under a uniformly random specialization of the complete homogeneous generators to $F$,",
+      "id": "field-and-shape",
+      "lean_fragment": "open scoped Classical in\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (F : Type u) [Field F] [Fintype F] (n : ℕ), 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a_k$ for the image of the complete homogeneous symmetric function $h_k$. Choose $a=(a_1,\\ldots,a_{3n-1})$ uniformly in $F^{3n-1}$, with $a_0=1$ and $a_k=0$ for $k<0$. All occurrences of a given index use the same sampled value. The largest index in the Jacobi–Trudi determinant is $3n-1$, so this tuple determines the specialized Schur function",
+      "id": "shared-specialization",
+      "lean_fragment": "\ndef AnzisTwoStaircaseSchurVanishing.coefficient {F : Type u} [Field F] {n : ℕ}\n    (h : Fin (3 * n - 1) → F) (k : ℤ) : F :=\n  if k = 0 then 1\n  else if hk : 0 < k ∧ k.toNat ≤ 3 * n - 1 then\n    h ⟨k.toNat - 1, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nJ_n(a)=\\det\\bigl(a_{2n+2-3i+j}\\bigr)_{1\\le i,j\\le n}.\n$$",
+      "id": "jacobi-trudi",
+      "lean_fragment": "\nnoncomputable def AnzisTwoStaircaseSchurVanishing.jacobiTrudiDet\n    {F : Type u} [Field F] (a : ℤ → F) (n : ℕ) : F :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Pr(s_\\lambda\\mapsto 0)=\\frac{q^2+q-1}{q^3}.\n$$\n\nEquivalently, prove the following count for the determinant and sample defined below.\n\n$$\n\\#\\{a\\in F^{3n-1}\\mid J_n(a)=0\\}=q^{3n-4}(q^2+q-1).\n$$",
+      "id": "vanishing-count",
+      "lean_fragment": "    let q := Fintype.card F\n    Fintype.card {h : Fin (3 * n - 1) → F //\n      AnzisTwoStaircaseSchurVanishing.jacobiTrudiDet\n        (AnzisTwoStaircaseSchurVanishing.coefficient (n := n) h) n = 0} =\n      q ^ (3 * n - 4) * (q ^ 2 + q - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec4504f636f3335b9a1f597b67c46f143cd386a0",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the probability conjecture as a natural-number equality for the finite subtype of coefficient assignments with zero Jacobi–Trudi determinant.",
+      "credit": "Ben Anzis, Shuli Chen, Yibo Gao, Jesse Kim, Zhaoqi Li, and Rebecca Patrias state Conjecture 10.1 in arXiv:1611.00216v1, §10.2, p. 38. Their Proposition 5.9 gives the two- and three-part cases.",
+      "motivation": "The conjecture asks whether the vanishing probability of a uniformly specialized Schur function retains one formula as the number of parts grows, despite repeated coordinates in the Jacobi–Trudi matrix.",
+      "statement": "Let $F$ be any finite field of cardinality $q$ and let $n\\ge 2$ be an integer. For the 2-staircase partition $\\lambda=(2n,2n-2,\\ldots,4,2)$, prove that under a uniformly random specialization of the complete homogeneous generators to $F$,\n\n$$\n\\Pr(s_\\lambda\\mapsto 0)=\\frac{q^2+q-1}{q^3}.\n$$\n\nEquivalently, prove the following count for the determinant and sample defined below.\n\n$$\n\\#\\{a\\in F^{3n-1}\\mid J_n(a)=0\\}=q^{3n-4}(q^2+q-1).\n$$",
+      "title": "Anzis et al. Conjecture 10.1 on Schur vanishing for 2-staircases with at least two parts"
+    },
+    "zh": {
+      "contribution": "冻结目标将概率等式写成有限样本的自然数计数等式，用行列式为零的子类型表示事件。",
+      "credit": "Ben Anzis、Shuli Chen、Yibo Gao、Jesse Kim、Zhaoqi Li 与 Rebecca Patrias 在 arXiv:1611.00216v1 第 38 页第 10.2 节提出猜想 10.1。两部件和三部件情形由他们的命题 5.9 给出。",
+      "motivation": "该猜想考查二阶梯的部件数变化时，具有共享随机坐标的 Jacobi–Trudi 行列式是否始终给出同一零值概率公式。",
+      "statement": "设 $F$ 为任意基数为 $q$ 的有限域，$n\\ge 2$ 为整数，取二阶梯分拆 $\\lambda=(2n,2n-2,\\ldots,4,2)$。将完全齐次对称函数生成元独立均匀地特化到 $F$，证明\n\n$$\n\\Pr(s_\\lambda\\mapsto 0)=\\frac{q^2+q-1}{q^3}.\n$$\n\n等价地，对下述样本和行列式证明精确计数式\n\n$$\n\\#\\{a\\in F^{3n-1}\\mid J_n(a)=0\\}=q^{3n-4}(q^2+q-1).\n$$",
+      "title": "Anzis 等人的猜想 10.1（至少两个部件的二阶梯分拆）：Schur 函数的零值概率"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175103-7650-AnzisTwoStaircaseSchurVanishing",
+  "review_scope": {
+    "boundary_cases": "Sizes two and three are admitted and have the formula by Proposition 5.9. Extending the pattern to size one would give the hook (2), with probability 1/q by Proposition 3.1.",
+    "correspondence": {
+      "conclusion": "The Lean target asserts a positive equality between the zero-event cardinality and q^(3n−4)(q²+q−1) for every admitted field and size.",
+      "correspondence": "Insert λᵢ = 2n+2−2i in Jacobi–Trudi, shift both axes to zero-based Fin n, and multiply the probability by the cardinality q^(3n−1) of the equiprobable sample.",
+      "definitions": "Theorem 2.2 and the following paragraph on p. 4 give the complete homogeneous Jacobi–Trudi determinant, shared coordinates, constant coefficient conventions and finite uniform sampling.",
+      "hypotheses": "Use an arbitrary finite field of size q and an integer n at least two, reading the displayed terminal parts 4 and 2 as the limits of the shape.",
+      "reviewer": "site-review-tULt-P2YxBkEDwGlhp_uABOFaIcmhO4-R_d4rhc2-B4",
+      "scope": "The target takes the at-least-two-part family literally. Proposition 3.1 gives the boundary value for its one-part extension and Proposition 5.9 gives the first two admitted sizes.",
+      "source_statement": "Conjecture 10.1 in §10.2 on p. 38 asserts the exact zero-specialization probability (q²+q−1)/q³ for the displayed even-part staircase."
+    },
+    "dependencies": "The mathematical correspondence uses the paper’s Jacobi–Trudi identity and counting interpretation of uniform specialization. The frozen proposition defines its finite tuple, matrix and subtype through Mathlib.",
+    "domains": "The implementation uses universe-polymorphic finite field types, ℕ for sizes and count arithmetic, ℤ for coefficient labels and Fin n for each matrix axis.",
+    "nonvacuity": "Fields such as the two-element field and n=2 meet the hypotheses. Every sample space is nonempty, and every field cardinality q is at least two.",
+    "preparer": "site-publication-ec4504f636f3335b9a1f597b67c46f143cd386a0",
+    "reviewer": "site-review-tULt-P2YxBkEDwGlhp_uABOFaIcmhO4-R_d4rhc2-B4",
+    "source_sha256": "b7c436940b58662c5995fd931b96677b7a3aaa88ab72c72a243651af0198b39c",
+    "target_digest": "c171c59e3dc726f780f27b5f49f0d1911e9a41bf2979a80d4753e6a2702f2503"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ben Anzis",
+      "Shuli Chen",
+      "Yibo Gao",
+      "Jesse Kim",
+      "Zhaoqi Li",
+      "Rebecca Patrias"
+    ],
+    "locator": "§10.2, Conjecture 10.1, printed and PDF p. 38. The target covers the displayed 2-staircases with at least two parts.",
+    "path": "README.md",
+    "prior_credit": "The authors pose Conjecture 10.1 on the basis of numerical data for n up to 7. Their Proposition 5.9 proves the formula for n = 2 and n = 3. Proposition 3.1 gives a different value for the one-part extension n = 1.",
+    "revision": "ec4504f636f3335b9a1f597b67c46f143cd386a0",
+    "sha256": "b7c436940b58662c5995fd931b96677b7a3aaa88ab72c72a243651af0198b39c"
+  },
+  "source_digest": "b7c436940b58662c5995fd931b96677b7a3aaa88ab72c72a243651af0198b39c",
+  "sources": {
+    "README.md": {
+      "sha256": "b7c436940b58662c5995fd931b96677b7a3aaa88ab72c72a243651af0198b39c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.NonsingularInverse\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Fintype.Sum\nimport Mathlib.Tactic.Ring\n\nuniverse u\n\ndef AnzisTwoStaircaseSchurVanishing.coefficient {F : Type u} [Field F] {n : ℕ}\n    (h : Fin (3 * n - 1) → F) (k : ℤ) : F :=\n  if k = 0 then 1\n  else if hk : 0 < k ∧ k.toNat ≤ 3 * n - 1 then\n    h ⟨k.toNat - 1, by omega⟩\n  else 0\n\nnoncomputable def AnzisTwoStaircaseSchurVanishing.jacobiTrudiDet\n    {F : Type u} [Field F] (a : ℤ → F) (n : ℕ) : F :=\n  (Matrix.of fun i j : Fin n => a (2 * (n : ℤ) - 3 * (i.val : ℤ) + (j.val : ℤ))).det\n\nopen scoped Classical in\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (F : Type u) [Field F] [Fintype F] (n : ℕ), 2 ≤ n →\n    let q := Fintype.card F\n    Fintype.card {h : Fin (3 * n - 1) → F //\n      AnzisTwoStaircaseSchurVanishing.jacobiTrudiDet\n        (AnzisTwoStaircaseSchurVanishing.coefficient (n := n) h) n = 0} =\n      q ^ (3 * n - 4) * (q ^ 2 + q - 1)\n",
+    "state": "preparing",
+    "target_digest": "c171c59e3dc726f780f27b5f49f0d1911e9a41bf2979a80d4753e6a2702f2503"
+  },
+  "target_id": "proposition"
+}

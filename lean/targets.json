@@ -24,6 +24,30 @@
           "value": "该猜想询问，随着二阶梯分拆的部件数增加，即使 Jacobi–Trudi 矩阵的不同位置可能共用一个随机坐标，Schur 函数特化为零的精确概率是否仍保持不变。"
         }
       },
+      "review": {
+        "boundary_cases": "Sizes two and three are admitted and have the formula by Proposition 5.9. Extending the pattern to size one would give the hook (2), with probability 1/q by Proposition 3.1.",
+        "correspondence": {
+          "conclusion": "The Lean target asserts a positive equality between the zero-event cardinality and q^(3n−4)(q²+q−1) for every admitted field and size.",
+          "correspondence": "Insert λᵢ = 2n+2−2i in Jacobi–Trudi, shift both axes to zero-based Fin n, and multiply the probability by the cardinality q^(3n−1) of the equiprobable sample.",
+          "definitions": "Theorem 2.2 and the following paragraph on p. 4 give the complete homogeneous Jacobi–Trudi determinant, shared coordinates, constant coefficient conventions and finite uniform sampling.",
+          "hypotheses": "Use an arbitrary finite field of size q and an integer n at least two, reading the displayed terminal parts 4 and 2 as the limits of the shape.",
+          "reviewer": "site-review-tULt-P2YxBkEDwGlhp_uABOFaIcmhO4-R_d4rhc2-B4",
+          "scope": "The target takes the at-least-two-part family literally. Proposition 3.1 gives the boundary value for its one-part extension and Proposition 5.9 gives the first two admitted sizes.",
+          "source_statement": "Conjecture 10.1 in §10.2 on p. 38 asserts the exact zero-specialization probability (q²+q−1)/q³ for the displayed even-part staircase."
+        },
+        "dependencies": "The mathematical correspondence uses the paper’s Jacobi–Trudi identity and counting interpretation of uniform specialization. The frozen proposition defines its finite tuple, matrix and subtype through Mathlib.",
+        "domains": "The implementation uses universe-polymorphic finite field types, ℕ for sizes and count arithmetic, ℤ for coefficient labels and Fin n for each matrix axis.",
+        "evidence": {
+          "audit_sha256": "c50242aca52375e14ad07d2676caf486980c2935d8e797a659886409243a288b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "581c533839c6fb2f1f1b6ee3a5bb0aa9fb44810c0d9ca73c46a86a35328072b0"
+        },
+        "nonvacuity": "Fields such as the two-element field and n=2 meet the hypotheses. Every sample space is nonempty, and every field cardinality q is at least two.",
+        "preparer": "site-publication-ec4504f636f3335b9a1f597b67c46f143cd386a0",
+        "reviewer": "site-review-tULt-P2YxBkEDwGlhp_uABOFaIcmhO4-R_d4rhc2-B4",
+        "source_sha256": "b7c436940b58662c5995fd931b96677b7a3aaa88ab72c72a243651af0198b39c",
+        "target_digest": "c171c59e3dc726f780f27b5f49f0d1911e9a41bf2979a80d4753e6a2702f2503"
+      },
       "source": {
         "authors": [
           "Ben Anzis",
@@ -39,7 +63,7 @@
         "revision": "ec4504f636f3335b9a1f597b67c46f143cd386a0",
         "sha256": "b7c436940b58662c5995fd931b96677b7a3aaa88ab72c72a243651af0198b39c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c171c59e3dc726f780f27b5f49f0d1911e9a41bf2979a80d4753e6a2702f2503"
     }
   }
